@@ -1,0 +1,179 @@
+:root {
+  --bg-page: #eef3f8;          /* Gris azulado sobrio de fondo */
+  --bg-card: #ffffff;          /* Superficie limpia tipo panel ejecutivo */
+  --bg-display: #f4f7fa;       /* Visor claro con tinte azul acero */
+  --border-subtle: #d6e0ea;    /* Borde fino y discreto */
+  --text-primary: #0f172a;     /* Grafito/azul marino de alta legibilidad */
+  --text-secondary: #475569;   /* Gris pizarra para historial y etiquetas */
+  --key-num: #f8fafc;          /* Numéricas en blanco perla */
+  --key-num-hover: #e2e8f0;    /* Hover neutro elegante */
+  --key-fn: #e2f1f5;           /* Funciones en gris-azulado sobrio */
+  --key-fn-hover: #cbdbe9;     /* Hover función */
+  --key-op: #23665d;           /* Operadores en azul real sobrio */
+  --key-op-hover: #624681;     /* Hover azul marino */
+  --key-eq: #21635d;           /* Igual (=) en verde azulado ejecutivo */
+  --key-eq-hover: #115e59;     /* Hover verde azulado oscuro */
+  --danger: #b91c1c;           /* Rojo sobrio para errores */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(180deg, #e6eef6 0%, var(--bg-page) 100%);
+  color: var(--text-primary);
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.brand-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.kbd-hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: #f1f5f9;
+  border: 1px solid var(--border-subtle);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.display-panel {
+  background: var(--bg-display);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  text-align: right;
+  overflow: hidden;
+}
+
+.historial {
+  min-height: 20px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pantalla {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 7vw, 2.5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+}
+
+.pantalla.es-error {
+  color: var(--danger);
+  font-size: 1.35rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 56px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-size: 1.18rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    transform 0.08s ease;
+}
+
+.key-num {
+  background: var(--key-num);
+}
+
+.key-num:hover,
+.key-num.active-key {
+  background: var(--key-num-hover);
+  border-color: #cbd5e1;
+}
+
+.key-fn {
+  background: var(--key-fn);
+  color: #1e293b;
+  font-size: 1.05rem;
+}
+
+.key-fn:hover,
+.key-fn.active-key {
+  background: var(--key-fn-hover);
+}
+
+.key-op {
+  background: var(--key-op);
+  border-color: var(--key-op);
+  color: #ffffff;
+  font-size: 1.3rem;
+}
+
+.key-op:hover,
+.key-op.active-key {
+  background: var(--key-op-hover);
+  border-color: var(--key-op-hover);
+}
+
+.key-eq {
+  background: var(--key-eq);
+  border-color: var(--key-eq);
+  color: #ffffff;
+  font-size: 1.35rem;
+}
+
+.key-eq:hover,
+.key-eq.active-key {
+  background: var(--key-eq-hover);
+  border-color: var(--key-eq-hover);
+}
+
+.key:active,
+.key.active-key {
+  transform: scale(0.97);
+}
